@@ -42,10 +42,12 @@
 
 ## Funcionalidades Adicionais
 - [x] Sistema de busca de cursos
-- [ ] Integração com redes sociais (links)
-- [ ] Botões de compartilhamento
-- [ ] Sistema de notificações para o admin
+- [x] Botão flutuante do WhatsApp
+- [x] Links de redes sociais no footer
+- [ ] Botões de compartilhamento de cursos
+- [ ] Sistema de notificações push para o admin
 - [ ] Área de membros para alunos matriculados
+- [ ] Sistema de pagamento online integrado
 - [ ] Sistema de checkout (integração futura)
 
 ## Deploy e Documentação
@@ -54,6 +56,11 @@
 - [ ] Preparar scripts de build para Render
 - [ ] Documentar API endpoints
 - [ ] Criar guia de uso do painel admin
+
+## Documentação
+- [x] README.md completo
+- [x] userGuide.md para usuários finais
+- [x] todo.md com tracking de funcionalidades
 
 ## Bugs e Correções
 - [x] Corrigir erro de acessibilidade no Sheet/Dialog (falta DialogTitle)
