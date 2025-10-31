@@ -3,103 +3,12 @@ import Header from "@/components/Header";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
+import { trpc } from "@/lib/trpc";
 import { Quote, Star } from "lucide-react";
 
-// Dados mockados (depois virão do backend)
-const depoimentos = [
-  {
-    id: 1,
-    nome: "Carlos Silva",
-    cargo: "Engenheiro Mecânico",
-    empresa: "Tech Industries",
-    avatar: "https://i.pravatar.cc/150?img=12",
-    avaliacao: 5,
-    texto: "O curso de SolidWorks Avançado mudou completamente minha forma de trabalhar. Aprendi técnicas que uso diariamente na empresa e consegui uma promoção logo após concluir o curso!",
-    curso: "SolidWorks Avançado"
-  },
-  {
-    id: 2,
-    nome: "Ana Paula Santos",
-    cargo: "Designer de Produtos",
-    empresa: "Creative Design Studio",
-    avatar: "https://i.pravatar.cc/150?img=5",
-    avaliacao: 5,
-    texto: "Excelente didática! Os instrutores são muito pacientes e explicam tudo com clareza. Saí do zero e hoje consigo criar projetos complexos com confiança.",
-    curso: "SolidWorks Básico"
-  },
-  {
-    id: 3,
-    nome: "Roberto Oliveira",
-    cargo: "Projetista Industrial",
-    empresa: "Metalúrgica São Paulo",
-    avatar: "https://i.pravatar.cc/150?img=33",
-    avaliacao: 5,
-    texto: "Melhor investimento que fiz na minha carreira! O conteúdo é muito prático e aplicável. Recomendo para todos que querem se destacar no mercado.",
-    curso: "Modelagem 3D Profissional"
-  },
-  {
-    id: 4,
-    nome: "Juliana Costa",
-    cargo: "Engenheira Civil",
-    empresa: "Construtora Horizonte",
-    avatar: "https://i.pravatar.cc/150?img=9",
-    avaliacao: 5,
-    texto: "Os projetos práticos foram fundamentais para fixar o aprendizado. Hoje uso o SolidWorks em todos os meus projetos estruturais. Curso excepcional!",
-    curso: "Simulação e Análise"
-  },
-  {
-    id: 5,
-    nome: "Fernando Almeida",
-    cargo: "Técnico em Mecânica",
-    empresa: "AutoParts Brasil",
-    avatar: "https://i.pravatar.cc/150?img=68",
-    avaliacao: 5,
-    texto: "Suporte incrível! Sempre que tive dúvidas, fui prontamente atendido. O material didático é completo e os vídeos são de alta qualidade.",
-    curso: "Desenho Técnico"
-  },
-  {
-    id: 6,
-    nome: "Mariana Ferreira",
-    cargo: "Estudante de Engenharia",
-    empresa: "Universidade Federal",
-    avatar: "https://i.pravatar.cc/150?img=20",
-    avaliacao: 5,
-    texto: "Como estudante, esse curso foi essencial para complementar minha formação. Aprendi muito mais do que na faculdade e já estou aplicando em meu TCC!",
-    curso: "Design de Produtos"
-  },
-  {
-    id: 7,
-    nome: "Paulo Henrique",
-    cargo: "Gerente de Projetos",
-    empresa: "Indústria Mecânica Ltda",
-    avatar: "https://i.pravatar.cc/150?img=51",
-    avaliacao: 5,
-    texto: "Certificado reconhecido pelo mercado! Depois de concluir o curso, consegui uma vaga melhor e aumentei meu salário em 40%. Vale cada centavo!",
-    curso: "SolidWorks Avançado"
-  },
-  {
-    id: 8,
-    nome: "Beatriz Lima",
-    cargo: "Desenhista Projetista",
-    empresa: "Projetos & Soluções",
-    avatar: "https://i.pravatar.cc/150?img=16",
-    avaliacao: 5,
-    texto: "Plataforma excelente, fácil de usar e com conteúdo sempre atualizado. Os instrutores são profissionais experientes que realmente sabem ensinar.",
-    curso: "SolidWorks Básico"
-  },
-  {
-    id: 9,
-    nome: "Ricardo Mendes",
-    cargo: "Engenheiro de Produção",
-    empresa: "Manufatura Inteligente",
-    avatar: "https://i.pravatar.cc/150?img=60",
-    avaliacao: 5,
-    texto: "Curso completo e atualizado! Aprendi desde o básico até técnicas avançadas de simulação. Hoje sou referência em SolidWorks na minha empresa.",
-    curso: "Simulação e Análise"
-  }
-];
-
 export default function Depoimentos() {
+  const { data: depoimentos = [], isLoading } = trpc.testimonials.listApproved.useQuery();
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -154,29 +63,25 @@ export default function Depoimentos() {
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-4 mb-4">
                       <Avatar className="h-16 w-16">
-                        <AvatarImage src={depoimento.avatar} alt={depoimento.nome} />
-                        <AvatarFallback>{depoimento.nome.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                        <AvatarImage src={depoimento.avatarUrl || "https://i.pravatar.cc/150"} alt={depoimento.name} />
+                        <AvatarFallback>{depoimento.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                       </Avatar>
                       <div className="flex-1">
-                        <h3 className="font-semibold text-foreground">{depoimento.nome}</h3>
-                        <p className="text-sm text-muted-foreground">{depoimento.cargo}</p>
-                        <p className="text-xs text-muted-foreground">{depoimento.empresa}</p>
+                        <h3 className="font-semibold text-foreground">{depoimento.name}</h3>
+                        <p className="text-sm text-muted-foreground">{depoimento.role}</p>
+                        <p className="text-xs text-muted-foreground">{depoimento.company}</p>
                       </div>
                     </div>
                     
                     <div className="flex gap-1 mb-3">
-                      {Array.from({ length: depoimento.avaliacao }).map((_, i) => (
+                      {Array.from({ length: depoimento.rating }).map((_, i) => (
                         <Star key={i} className="h-4 w-4 text-yellow-500 fill-current" />
                       ))}
                     </div>
                     
                     <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                      "{depoimento.texto}"
+                      "{depoimento.content}"
                     </p>
-                    
-                    <div className="text-xs text-primary font-medium">
-                      Curso: {depoimento.curso}
-                    </div>
                   </CardContent>
                 </Card>
               ))}

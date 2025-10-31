@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { trpc } from "@/lib/trpc";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -27,12 +28,8 @@ export default function Contato() {
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setEnviando(true);
-
-    // Simulação de envio (depois será integrado com o backend)
-    setTimeout(() => {
+  const submitContact = trpc.contact.submit.useMutation({
+    onSuccess: () => {
       toast.success("Mensagem enviada com sucesso! Entraremos em contato em breve.");
       setFormData({
         nome: "",
@@ -42,7 +39,24 @@ export default function Contato() {
         mensagem: ""
       });
       setEnviando(false);
-    }, 1500);
+    },
+    onError: (error) => {
+      toast.error("Erro ao enviar mensagem. Tente novamente.");
+      setEnviando(false);
+    }
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setEnviando(true);
+
+    submitContact.mutate({
+      name: formData.nome,
+      email: formData.email,
+      phone: formData.telefone,
+      subject: formData.assunto,
+      message: formData.mensagem
+    });
   };
 
   return (

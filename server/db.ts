@@ -1,6 +1,18 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, 
+  users, 
+  categories, 
+  courses, 
+  InsertCourse, 
+  enrollments, 
+  InsertEnrollment, 
+  testimonials, 
+  InsertTestimonial, 
+  contacts, 
+  InsertContact 
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +101,134 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// ===== CATEGORIES =====
+export async function getAllCategories() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(categories);
+}
+
+export async function getCategoryBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(categories).where(eq(categories.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// ===== COURSES =====
+export async function getAllCourses(activeOnly = true) {
+  const db = await getDb();
+  if (!db) return [];
+  if (activeOnly) {
+    return await db.select().from(courses).where(eq(courses.isActive, 1));
+  }
+  return await db.select().from(courses);
+}
+
+export async function getCourseById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(courses).where(eq(courses.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getCourseBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(courses).where(eq(courses.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getCoursesByCategory(categoryId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(courses).where(eq(courses.categoryId, categoryId));
+}
+
+export async function createCourse(course: InsertCourse) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(courses).values(course);
+  return result;
+}
+
+export async function updateCourse(id: number, updates: Partial<InsertCourse>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.update(courses).set(updates).where(eq(courses.id, id));
+}
+
+export async function deleteCourse(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.delete(courses).where(eq(courses.id, id));
+}
+
+// ===== ENROLLMENTS =====
+export async function createEnrollment(enrollment: InsertEnrollment) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(enrollments).values(enrollment);
+}
+
+export async function getUserEnrollments(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(enrollments).where(eq(enrollments.userId, userId));
+}
+
+export async function getCourseEnrollments(courseId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(enrollments).where(eq(enrollments.courseId, courseId));
+}
+
+// ===== TESTIMONIALS =====
+export async function getApprovedTestimonials() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(testimonials).where(eq(testimonials.isApproved, 1));
+}
+
+export async function getAllTestimonials() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(testimonials);
+}
+
+export async function createTestimonial(testimonial: InsertTestimonial) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(testimonials).values(testimonial);
+}
+
+export async function updateTestimonial(id: number, updates: Partial<InsertTestimonial>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.update(testimonials).set(updates).where(eq(testimonials.id, id));
+}
+
+export async function deleteTestimonial(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.delete(testimonials).where(eq(testimonials.id, id));
+}
+
+// ===== CONTACTS =====
+export async function createContact(contact: InsertContact) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(contacts).values(contact);
+}
+
+export async function getAllContacts() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(contacts);
+}
+
+export async function updateContactStatus(id: number, status: "new" | "read" | "replied") {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.update(contacts).set({ status }).where(eq(contacts.id, id));
+}

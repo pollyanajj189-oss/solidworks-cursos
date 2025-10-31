@@ -17,20 +17,20 @@
 - [ ] Página de Blog (opcional para SEO)
 
 ## Backend - Banco de Dados
-- [ ] Criar tabela de cursos (courses)
-- [ ] Criar tabela de categorias (categories)
-- [ ] Criar tabela de matrículas (enrollments)
-- [ ] Criar tabela de depoimentos (testimonials)
-- [ ] Criar tabela de contatos (contacts)
-- [ ] Executar migrations no banco de dados
+- [x] Criar tabela de cursos (courses)
+- [x] Criar tabela de categorias (categories)
+- [x] Criar tabela de matrículas (enrollments)
+- [x] Criar tabela de depoimentos (testimonials)
+- [x] Criar tabela de contatos (contacts)
+- [x] Executar migrations no banco de dados
 
 ## Backend - API e Rotas
-- [ ] Criar rotas públicas para listar cursos
-- [ ] Criar rotas públicas para detalhes do curso
-- [ ] Criar rotas públicas para depoimentos
-- [ ] Criar rota para envio de formulário de contato
-- [ ] Criar rotas protegidas para área de membros
-- [ ] Implementar validação e sanitização de dados
+- [x] Criar rotas públicas para listar cursos
+- [x] Criar rotas públicas para detalhes do curso
+- [x] Criar rotas públicas para depoimentos
+- [x] Criar rota para envio de formulário de contato
+- [x] Criar rotas protegidas para área de membros
+- [x] Implementar validação e sanitização de dados
 
 ## Painel Administrativo
 - [ ] Criar layout do painel admin com sidebar
@@ -42,7 +42,7 @@
 - [ ] Dashboard com estatísticas
 
 ## Funcionalidades Adicionais
-- [ ] Sistema de busca de cursos
+- [x] Sistema de busca de cursos
 - [ ] Integração com redes sociais (links)
 - [ ] Botões de compartilhamento
 - [ ] Sistema de notificações para o admin
