@@ -33,13 +33,12 @@
 - [x] Implementar validação e sanitização de dados
 
 ## Painel Administrativo
-- [ ] Criar layout do painel admin com sidebar
-- [ ] Página de gerenciamento de cursos (CRUD)
-- [ ] Página de gerenciamento de categorias
-- [ ] Página de gerenciamento de depoimentos
-- [ ] Página de visualização de contatos recebidos
+- [x] Criar layout do painel admin com sidebar
+- [x] Página de gerenciamento de cursos (CRUD)
+- [x] Página de aprovação de depoimentos
+- [x] Página de visualização de contatos recebidos
 - [ ] Página de gerenciamento de alunos/matrículas
-- [ ] Dashboard com estatísticas
+- [x] Dashboard com estatísticas
 
 ## Funcionalidades Adicionais
 - [x] Sistema de busca de cursos
