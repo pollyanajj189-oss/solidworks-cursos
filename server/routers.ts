@@ -179,6 +179,26 @@ export const appRouter = router({
           return await updateContactStatus(input.id, input.status);
         }),
     }),
+    // Matrículas
+    enrollments: router({
+      list: protectedProcedure.query(async ({ ctx }) => {
+        if (ctx.user.role !== "admin") {
+          throw new Error("Acesso negado");
+        }
+        const { getAllEnrollments } = await import("./db");
+        return await getAllEnrollments();
+      }),
+      cancel: protectedProcedure
+        .input(z.object({ id: z.number() }))
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== "admin") {
+            throw new Error("Acesso negado");
+          }
+          const { cancelEnrollment } = await import("./db");
+          await cancelEnrollment(input.id);
+          return { success: true };
+        }),
+    }),
   }),
 });
 

@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
+import AlunosAdmin from "@/pages/admin/Alunos";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -29,6 +30,7 @@ function Router() {
       <Route path={"/admin/cursos"} component={AdminCursos} />
       <Route path={"/admin/depoimentos"} component={AdminDepoimentos} />
       <Route path={"/admin/contatos"} component={AdminContatos} />
+      <Route path={"/admin/alunos"} component={AlunosAdmin} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

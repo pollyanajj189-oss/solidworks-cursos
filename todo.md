@@ -37,7 +37,7 @@
 - [x] Página de gerenciamento de cursos (CRUD)
 - [x] Página de aprovação de depoimentos
 - [x] Página de visualização de contatos recebidos
-- [ ] Página de gerenciamento de alunos/matrículas
+- [x] Página de gerenciamento de alunos/matrículas
 - [x] Dashboard com estatísticas
 
 ## Funcionalidades Adicionais
@@ -64,3 +64,38 @@
 
 ## Bugs e Correções
 - [x] Corrigir erro de acessibilidade no Sheet/Dialog (falta DialogTitle)
+
+## Análise e Melhorias Identificadas
+- [ ] Criar página de gerenciamento de alunos/matrículas no painel admin
+- [ ] Adicionar funcionalidade de upload de imagens para cursos
+- [ ] Implementar sistema de matrícula em cursos (integração futura com pagamento)
+- [ ] Adicionar validação de formulários com feedback visual
+- [ ] Implementar paginação na lista de cursos
+- [ ] Adicionar filtros avançados (por preço, duração, nível)
+- [ ] Criar sistema de avaliação de cursos (estrelas)
+- [ ] Adicionar breadcrumbs nas páginas internas
+- [ ] Implementar SEO (meta tags, sitemap, robots.txt)
+- [ ] Adicionar analytics e tracking
+- [ ] Criar página de política de privacidade e termos de uso
+- [ ] Adicionar loading states e skeletons em todas as páginas
+- [ ] Implementar tratamento de erros global
+- [ ] Adicionar testes unitários e de integração
+- [ ] Otimizar imagens e performance
+- [ ] Configurar cache e CDN
+- [ ] Adicionar suporte a múltiplos idiomas (i18n)
+- [ ] Criar documentação de API
+- [ ] Preparar guia de deploy para Render
+- [ ] Criar scripts de backup do banco de dados
+
+## Sistema de Vídeos e Pagamentos (NOVA SOLICITAÇÃO)
+- [ ] Criar tabela de vídeos/aulas no banco de dados
+- [ ] Implementar upload de vídeos para S3 no painel admin
+- [ ] Criar player de vídeo com controle de acesso
+- [ ] Integrar gateway de pagamento (Stripe)
+- [ ] Criar fluxo de checkout para compra de cursos
+- [ ] Implementar webhook para confirmar pagamentos
+- [ ] Sistema de liberação automática de curso após pagamento
+- [ ] Página de "Meus Cursos" para alunos
+- [ ] Player de vídeo com proteção contra download
+- [ ] Sistema de progresso de aulas
+- [ ] Certificado de conclusão automático

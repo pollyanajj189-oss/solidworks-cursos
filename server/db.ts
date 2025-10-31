@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { 
   InsertUser, 
@@ -231,4 +231,35 @@ export async function updateContactStatus(id: number, status: "new" | "read" | "
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   return await db.update(contacts).set({ status }).where(eq(contacts.id, id));
+}
+
+// ===== ENROLLMENTS =====
+export async function getAllEnrollments() {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const result = await db
+    .select({
+      id: enrollments.id,
+      userId: enrollments.userId,
+      studentName: users.name,
+      studentEmail: users.email,
+      status: enrollments.status,
+      progress: enrollments.progress,
+      enrolledAt: enrollments.enrolledAt,
+      courseId: enrollments.courseId,
+      courseName: courses.title,
+    })
+    .from(enrollments)
+    .leftJoin(users, eq(enrollments.userId, users.id))
+    .leftJoin(courses, eq(enrollments.courseId, courses.id))
+    .orderBy(desc(enrollments.enrolledAt));
+  
+  return result;
+}
+
+export async function cancelEnrollment(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.update(enrollments).set({ status: "cancelled" }).where(eq(enrollments.id, id));
 }
