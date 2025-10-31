@@ -9,11 +9,11 @@
 
 ## Frontend - Páginas
 - [x] Página Home com hero section e CTAs
-- [ ] Página de Catálogo de Cursos com filtros
-- [ ] Página de Detalhes do Curso individual
-- [ ] Página de Depoimentos de alunos
-- [ ] Página de FAQ
-- [ ] Página de Contato com formulário funcional
+- [x] Página de Catálogo de Cursos com filtros
+- [x] Página de Detalhes do Curso individual
+- [x] Página de Depoimentos de alunos
+- [x] Página de FAQ
+- [x] Página de Contato com formulário funcional
 - [ ] Página de Blog (opcional para SEO)
 
 ## Backend - Banco de Dados
@@ -55,3 +55,6 @@
 - [ ] Preparar scripts de build para Render
 - [ ] Documentar API endpoints
 - [ ] Criar guia de uso do painel admin
+
+## Bugs e Correções
+- [x] Corrigir erro de acessibilidade no Sheet/Dialog (falta DialogTitle)

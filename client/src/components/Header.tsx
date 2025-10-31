@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { APP_LOGO, APP_TITLE } from "@/const";
@@ -64,6 +65,7 @@ export default function Header() {
             </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+            <SheetTitle>Menu de Navegação</SheetTitle>
             <nav className="flex flex-col gap-4 mt-8">
               {navItems.map((item) => (
                 <Link
