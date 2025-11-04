@@ -29,8 +29,13 @@ export default function Home() {
                 <Button asChild size="lg" className="text-lg">
                   <Link href="/cursos">Explorar Cursos</Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="text-lg">
-                  <Link href="/contato">Falar com Especialista</Link>
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="text-lg"
+                  onClick={() => window.open('https://wa.me/5571999163467?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20cursos%20de%20SolidWorks', '_blank')}
+                >
+                  Falar com Especialista
                 </Button>
               </div>
             </div>

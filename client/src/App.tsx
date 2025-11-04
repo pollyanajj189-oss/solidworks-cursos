@@ -14,7 +14,9 @@ import Contato from "./pages/Contato";
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminCursos from "./pages/admin/Cursos";
 import AdminDepoimentos from "./pages/admin/Depoimentos";
-import AdminContatos from "./pages/admin/Contatos";
+import AdminContatos from "@/pages/admin/Contatos";
+import AdminMentorias from "@/pages/admin/Mentorias";
+import AdminConsultorias from "@/pages/admin/Consultorias";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -31,6 +33,8 @@ function Router() {
       <Route path={"/admin/depoimentos"} component={AdminDepoimentos} />
       <Route path={"/admin/contatos"} component={AdminContatos} />
       <Route path={"/admin/alunos"} component={AlunosAdmin} />
+      <Route path={"/admin/mentorias"} component={AdminMentorias} />
+      <Route path={"/admin/consultorias"} component={AdminConsultorias} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

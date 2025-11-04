@@ -11,7 +11,11 @@ import {
   testimonials, 
   InsertTestimonial, 
   contacts, 
-  InsertContact 
+  InsertContact,
+  mentorships,
+  InsertMentorship,
+  consultancies,
+  InsertConsultancy
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -262,4 +266,80 @@ export async function cancelEnrollment(id: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   return await db.update(enrollments).set({ status: "cancelled" }).where(eq(enrollments.id, id));
+}
+
+// ===== MENTORSHIPS =====
+export async function getAllMentorships() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(mentorships).orderBy(desc(mentorships.createdAt));
+}
+
+export async function getMentorshipById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(mentorships).where(eq(mentorships.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createMentorship(mentorship: InsertMentorship) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(mentorships).values(mentorship);
+}
+
+export async function updateMentorshipStatus(id: number, status: "new" | "contacted" | "scheduled" | "in_progress" | "completed" | "cancelled") {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.update(mentorships).set({ status }).where(eq(mentorships.id, id));
+}
+
+export async function updateMentorship(id: number, updates: Partial<InsertMentorship>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.update(mentorships).set(updates).where(eq(mentorships.id, id));
+}
+
+export async function deleteMentorship(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.delete(mentorships).where(eq(mentorships.id, id));
+}
+
+// ===== CONSULTANCIES =====
+export async function getAllConsultancies() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(consultancies).orderBy(desc(consultancies.createdAt));
+}
+
+export async function getConsultancyById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(consultancies).where(eq(consultancies.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createConsultancy(consultancy: InsertConsultancy) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(consultancies).values(consultancy);
+}
+
+export async function updateConsultancyStatus(id: number, status: "new" | "analyzing" | "proposal_sent" | "negotiating" | "approved" | "in_progress" | "completed" | "cancelled") {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.update(consultancies).set({ status }).where(eq(consultancies.id, id));
+}
+
+export async function updateConsultancy(id: number, updates: Partial<InsertConsultancy>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.update(consultancies).set(updates).where(eq(consultancies.id, id));
+}
+
+export async function deleteConsultancy(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.delete(consultancies).where(eq(consultancies.id, id));
 }

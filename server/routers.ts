@@ -199,6 +199,116 @@ export const appRouter = router({
           return { success: true };
         }),
     }),
+    // Mentorias
+    mentorships: router({
+      listAll: protectedProcedure.query(async ({ ctx }) => {
+        if (ctx.user.role !== "admin") {
+          throw new Error("Acesso negado");
+        }
+        const { getAllMentorships } = await import("./db");
+        return await getAllMentorships();
+      }),
+      getById: protectedProcedure.input(z.number()).query(async ({ input, ctx }) => {
+        if (ctx.user.role !== "admin") {
+          throw new Error("Acesso negado");
+        }
+        const { getMentorshipById } = await import("./db");
+        return await getMentorshipById(input);
+      }),
+      updateStatus: protectedProcedure
+        .input(
+          z.object({
+            id: z.number(),
+            status: z.enum(["new", "contacted", "scheduled", "in_progress", "completed", "cancelled"]),
+          })
+        )
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== "admin") {
+            throw new Error("Acesso negado");
+          }
+          const { updateMentorshipStatus } = await import("./db");
+          return await updateMentorshipStatus(input.id, input.status);
+        }),
+      update: protectedProcedure
+        .input(
+          z.object({
+            id: z.number(),
+            updates: z.object({
+              notes: z.string().optional(),
+              status: z.enum(["new", "contacted", "scheduled", "in_progress", "completed", "cancelled"]).optional(),
+            }),
+          })
+        )
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== "admin") {
+            throw new Error("Acesso negado");
+          }
+          const { updateMentorship } = await import("./db");
+          return await updateMentorship(input.id, input.updates);
+        }),
+      delete: protectedProcedure.input(z.number()).mutation(async ({ input, ctx }) => {
+        if (ctx.user.role !== "admin") {
+          throw new Error("Acesso negado");
+        }
+        const { deleteMentorship } = await import("./db");
+        return await deleteMentorship(input);
+      }),
+    }),
+    // Consultorias
+    consultancies: router({
+      listAll: protectedProcedure.query(async ({ ctx }) => {
+        if (ctx.user.role !== "admin") {
+          throw new Error("Acesso negado");
+        }
+        const { getAllConsultancies } = await import("./db");
+        return await getAllConsultancies();
+      }),
+      getById: protectedProcedure.input(z.number()).query(async ({ input, ctx }) => {
+        if (ctx.user.role !== "admin") {
+          throw new Error("Acesso negado");
+        }
+        const { getConsultancyById } = await import("./db");
+        return await getConsultancyById(input);
+      }),
+      updateStatus: protectedProcedure
+        .input(
+          z.object({
+            id: z.number(),
+            status: z.enum(["new", "analyzing", "proposal_sent", "negotiating", "approved", "in_progress", "completed", "cancelled"]),
+          })
+        )
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== "admin") {
+            throw new Error("Acesso negado");
+          }
+          const { updateConsultancyStatus } = await import("./db");
+          return await updateConsultancyStatus(input.id, input.status);
+        }),
+      update: protectedProcedure
+        .input(
+          z.object({
+            id: z.number(),
+            updates: z.object({
+              notes: z.string().optional(),
+              status: z.enum(["new", "analyzing", "proposal_sent", "negotiating", "approved", "in_progress", "completed", "cancelled"]).optional(),
+            }),
+          })
+        )
+        .mutation(async ({ input, ctx }) => {
+          if (ctx.user.role !== "admin") {
+            throw new Error("Acesso negado");
+          }
+          const { updateConsultancy } = await import("./db");
+          return await updateConsultancy(input.id, input.updates);
+        }),
+      delete: protectedProcedure.input(z.number()).mutation(async ({ input, ctx }) => {
+        if (ctx.user.role !== "admin") {
+          throw new Error("Acesso negado");
+        }
+        const { deleteConsultancy } = await import("./db");
+        return await deleteConsultancy(input);
+      }),
+    }),
   }),
 });
 

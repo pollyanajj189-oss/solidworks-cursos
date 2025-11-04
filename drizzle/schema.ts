@@ -163,3 +163,46 @@ export const payments = mysqlTable("payments", {
 
 export type Payment = typeof payments.$inferSelect;
 export type InsertPayment = typeof payments.$inferInsert;
+// Tabela de Mentorias
+export const mentorships = mysqlTable("mentorships", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 200 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 20 }),
+  company: varchar("company", { length: 200 }),
+  companySize: varchar("companySize", { length: 100 }), // Ex: "1-10", "11-50", "51-200", etc
+  position: varchar("position", { length: 100 }), // Cargo na empresa
+  challenges: text("challenges").notNull(), // Principais desafios
+  objectives: text("objectives").notNull(), // Objetivos com a mentoria
+  preferredSchedule: varchar("preferredSchedule", { length: 100 }), // Horário preferido
+  status: mysqlEnum("status", ["new", "contacted", "scheduled", "in_progress", "completed", "cancelled"]).default("new").notNull(),
+  notes: text("notes"), // Notas internas do admin
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Mentorship = typeof mentorships.$inferSelect;
+export type InsertMentorship = typeof mentorships.$inferInsert;
+
+// Tabela de Consultorias
+export const consultancies = mysqlTable("consultancies", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 200 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 20 }),
+  company: varchar("company", { length: 200 }).notNull(),
+  companySize: varchar("companySize", { length: 100 }), // Ex: "1-10", "11-50", "51-200", etc
+  industry: varchar("industry", { length: 100 }), // Setor/indústria
+  serviceType: varchar("serviceType", { length: 100 }).notNull(), // Tipo de consultoria desejada
+  currentSituation: text("currentSituation").notNull(), // Situação atual da empresa
+  expectedResults: text("expectedResults").notNull(), // Resultados esperados
+  timeline: varchar("timeline", { length: 100 }), // Prazo desejado
+  budget: varchar("budget", { length: 100 }), // Orçamento estimado
+  status: mysqlEnum("status", ["new", "analyzing", "proposal_sent", "negotiating", "approved", "in_progress", "completed", "cancelled"]).default("new").notNull(),
+  notes: text("notes"), // Notas internas do admin
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Consultancy = typeof consultancies.$inferSelect;
+export type InsertConsultancy = typeof consultancies.$inferInsert;

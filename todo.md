@@ -99,3 +99,7 @@
 - [ ] Player de vídeo com proteção contra download
 - [ ] Sistema de progresso de aulas
 - [ ] Certificado de conclusão automático
+
+## Melhorias de UX Solicitadas
+- [x] Melhorar funcionalidade do menu de navegação (efeito de scroll, transições suaves)
+- [x] Configurar botão "Falar com Especialista" para redirecionar ao WhatsApp
